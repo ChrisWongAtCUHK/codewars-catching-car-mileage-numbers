@@ -21,13 +21,17 @@ public static class Kata
       {
         break;
       }
+      else if (IsIncrementing(number))
+      {
+        break;
+      }
     }
 
     if (i == number)
     {
       return 2;
     }
-    else if(i == number + 1 || i == number + 2)
+    else if (i == number + 1 || i == number + 2)
     {
       return 1;
     }
@@ -35,6 +39,11 @@ public static class Kata
     return 0;
   }
 
+  /// <summary>
+  /// Any digit followed by all zeros: `100`, `90000`
+  /// </summary>
+  /// <param name="num"></param>
+  /// <returns></returns>
   private static bool IsFollowedByAllZeros(int num)
   {
     string numString = num.ToString();
@@ -50,6 +59,11 @@ public static class Kata
     return true;
   }
 
+  /// <summary>
+  /// Every digit is the same number: `1111`
+  /// </summary>
+  /// <param name="num"></param>
+  /// <returns></returns>
   private static bool IsSameNumber(int num)
   {
     string numString = num.ToString();
@@ -57,6 +71,27 @@ public static class Kata
     for (int i = 1; i < numString.Length; i++)
     {
       if (numString[i] != numString[i - 1])
+      {
+        return false;
+      }
+    }
+
+    return true;
+  }
+
+  /// <summary>
+  /// The digits are sequential, incrementing<sup>†</sup>: `1234`
+  /// </summary>
+  /// <param name="num"></param>
+  /// <returns></returns>
+
+  private static bool IsIncrementing(int num)
+  {
+    string numString = num.ToString();
+
+    for(int i = 1; i < numString.Length; i++)
+    {
+      if(numString[i] != numString[i - 1] + 1)
       {
         return false;
       }
