@@ -25,6 +25,10 @@ public static class Kata
       {
         break;
       }
+      else if (IsDecrementing(number))
+      {
+        break;
+      }
     }
 
     if (i == number)
@@ -93,6 +97,43 @@ public static class Kata
     {
       if(numString[i] != numString[i - 1] + 1)
       {
+        // For incrementing sequences, 0 should come after 9, and not before 1, as in 7890.
+        if(i == numString.Length - 1)
+        {
+          if(numString[i] =='0' && numString[i - 1] == '9')
+          {
+            return true;
+          }
+        }
+        return false;
+      }
+    }
+
+    return true;
+  }
+
+  /// <summary>
+  /// The digits are sequential, decrementing<sup>‡</sup>: `4321`
+  /// </summary>
+  /// <param name="num"></param>
+  /// <returns></returns>
+
+  private static bool IsDecrementing(int num)
+  {
+    string numString = num.ToString();
+
+    for(int i = 1; i < numString.Length; i++)
+    {
+      if(numString[i] != numString[i - 1] - 1)
+      {
+        // For decrementing sequences, 0 should come after 1, and not before 9, as in 3210.
+        if(i == numString.Length - 1)
+        {
+          if(numString[i] =='0' && numString[i - 1] == '1')
+          {
+            return true;
+          }
+        }
         return false;
       }
     }

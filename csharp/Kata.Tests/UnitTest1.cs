@@ -35,5 +35,13 @@ public class Tests
     public void IsIncrementingTest()
     {
         Assert.That(Kata.IsInteresting(1234, new List<int>() { }), Is.EqualTo(2));
+        Assert.That(Kata.IsInteresting(7890, new List<int>() { }), Is.EqualTo(2));
+    }
+
+    [Test]
+    public void IsDecrementingTest()
+    {
+        Assert.That(Kata.IsInteresting(4321, new List<int>() { }), Is.EqualTo(2));
+        Assert.That(Kata.IsInteresting(3210, new List<int>() { }), Is.EqualTo(2));
     }
 }
