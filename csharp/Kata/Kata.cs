@@ -6,13 +6,12 @@ public static class Kata
   {
     int i = 0;
 
-    if (number.ToString().Length < 3)
-    {
-      return 0;
-    }
-
     for (i = number; i <= number + 2; i++)
     {
+      if (i.ToString().Length < 3)
+      {
+        continue; ;
+      }
       if (IsFollowedByAllZeros(i))
       {
         break;

@@ -44,4 +44,10 @@ public class Tests
         Assert.That(Kata.IsInteresting(4321, new List<int>() { }), Is.EqualTo(2));
         Assert.That(Kata.IsInteresting(3210, new List<int>() { }), Is.EqualTo(2));
     }
+
+    [Test]
+    public void AdvanceTest()
+    {
+        Assert.That(Kata.IsInteresting(98, new List<int>() { }), Is.EqualTo(1));
+    }
 }
