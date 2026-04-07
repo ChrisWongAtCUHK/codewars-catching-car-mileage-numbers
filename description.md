@@ -14,7 +14,7 @@ Interesting numbers are 3-or-more digit numbers that meet one or more of the fol
 ```if-not:ruby,python
 * Any digit followed by all zeros: `100`, `90000`
 * Every digit is the same number: `1111`
-* The digits are sequential, incementing<sup>†</sup>: `1234`
+* The digits are sequential, incrementing<sup>†</sup>: `1234`
 * The digits are sequential, decrementing<sup>‡</sup>: `4321`
 * The digits are a palindrome: `1221` or `73837`
 * The digits match one of the values in the `awesomePhrases` array
@@ -22,7 +22,7 @@ Interesting numbers are 3-or-more digit numbers that meet one or more of the fol
 ```if:ruby,python
 * Any digit followed by all zeros: `100`, `90000`
 * Every digit is the same number: `1111`
-* The digits are sequential, incementing<sup>†</sup>: `1234`
+* The digits are sequential, incrementing<sup>†</sup>: `1234`
 * The digits are sequential, decrementing<sup>‡</sup>: `4321`
 * The digits are a palindrome: `1221` or `73837`
 * The digits match one of the values in the `awesome_phrases` array

@@ -24,4 +24,10 @@ public class Tests
         Assert.That(Kata.IsInteresting(100, new List<int>() { }), Is.EqualTo(2));
         Assert.That(Kata.IsInteresting(90000, new List<int>() { }), Is.EqualTo(2));
     }
+
+        [Test]
+    public void IsSameNumberTest()
+    {
+        Assert.That(Kata.IsInteresting(1111, new List<int>() { }), Is.EqualTo(2));
+    }
 }
