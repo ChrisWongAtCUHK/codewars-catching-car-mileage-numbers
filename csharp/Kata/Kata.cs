@@ -13,19 +13,27 @@ public static class Kata
 
     for (i = number; i <= number + 2; i++)
     {
-      if (IsFollowedByAllZeros(number))
+      if (IsFollowedByAllZeros(i))
       {
         break;
       }
-      else if (IsSameNumber(number))
+      else if (IsSameNumber(i))
       {
         break;
       }
-      else if (IsIncrementing(number))
+      else if (IsIncrementing(i))
       {
         break;
       }
-      else if (IsDecrementing(number))
+      else if (IsDecrementing(i))
+      {
+        break;
+      }
+      else if (IsPalindrome(i.ToString()))
+      {
+        break;
+      }
+      else if (awesomePhrases.Contains(i))
       {
         break;
       }
@@ -93,14 +101,14 @@ public static class Kata
   {
     string numString = num.ToString();
 
-    for(int i = 1; i < numString.Length; i++)
+    for (int i = 1; i < numString.Length; i++)
     {
-      if(numString[i] != numString[i - 1] + 1)
+      if (numString[i] != numString[i - 1] + 1)
       {
         // For incrementing sequences, 0 should come after 9, and not before 1, as in 7890.
-        if(i == numString.Length - 1)
+        if (i == numString.Length - 1)
         {
-          if(numString[i] =='0' && numString[i - 1] == '9')
+          if (numString[i] == '0' && numString[i - 1] == '9')
           {
             return true;
           }
@@ -122,14 +130,14 @@ public static class Kata
   {
     string numString = num.ToString();
 
-    for(int i = 1; i < numString.Length; i++)
+    for (int i = 1; i < numString.Length; i++)
     {
-      if(numString[i] != numString[i - 1] - 1)
+      if (numString[i] != numString[i - 1] - 1)
       {
         // For decrementing sequences, 0 should come after 1, and not before 9, as in 3210.
-        if(i == numString.Length - 1)
+        if (i == numString.Length - 1)
         {
-          if(numString[i] =='0' && numString[i - 1] == '1')
+          if (numString[i] == '0' && numString[i - 1] == '1')
           {
             return true;
           }
@@ -139,5 +147,25 @@ public static class Kata
     }
 
     return true;
+  }
+
+  /// <summary>
+  /// The digits are a palindrome: `1221` or `73837`
+  /// </summary>
+  /// <param name="num"></param>
+  /// <returns></returns>
+  private static bool IsPalindrome(string numString)
+  {
+    if (numString.Length <= 1)
+    {
+      return true;
+    }
+
+    if (numString[0] != numString[numString.Length - 1])
+    {
+      return false;
+    }
+
+    return IsPalindrome(numString.Substring(1, numString.Length - 2));
   }
 }
